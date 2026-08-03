@@ -64,20 +64,7 @@ python evals/eval_suite.py
 docker-compose up --build
 ```
 
----
 
-## 📊 Evaluation & Benchmark Results
-
-Run `python evals/eval_suite.py` to generate complete evaluation metrics.
-
-| Evaluation Suite | Cases | Passed | Accuracy % |
-| :--- | :---: | :---: | :---: |
-| **Week 1: Resume Parsing & ATS Matching** | 3 | 3 | **100.0%** |
-| **Week 2: Generation Tools & Grounding** | 3 | 3 | **100.0%** |
-| **Week 3: Agentic Orchestration & MCP** | 3 | 3 | **100.0%** |
-| **Overall Composite Benchmark** | **9** | **9** | **100.0%** |
-
----
 
 ## 📌 API Endpoints
 
