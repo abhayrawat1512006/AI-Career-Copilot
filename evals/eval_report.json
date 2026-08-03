@@ -1,0 +1,88 @@
+{
+  "timestamp": "2026-08-02 00:13:06",
+  "benchmark_summary": {
+    "total_eval_cases": 9,
+    "total_passed_cases": 9,
+    "overall_accuracy_pct": 100.0,
+    "total_latency_ms": 10.37,
+    "avg_latency_per_case_ms": 1.15,
+    "estimated_provider_cost_usd": 0.0004
+  },
+  "weekly_breakdown": [
+    {
+      "suite": "Week 1 - Resume Parsing & ATS Matching",
+      "total_cases": 3,
+      "passed_cases": 3,
+      "accuracy_pct": 100.0,
+      "cases": [
+        {
+          "test_name": "Pair 1: Perfect Software Engineer Match",
+          "overall_score": 76.7,
+          "keyword_score": 83.3,
+          "semantic_score": 85.9,
+          "passed": true
+        },
+        {
+          "test_name": "Pair 2: Partial Data Analyst Match",
+          "overall_score": 29.5,
+          "keyword_score": 0.0,
+          "semantic_score": 53.7,
+          "passed": true
+        },
+        {
+          "test_name": "Pair 3: DevOps & Cloud Match",
+          "overall_score": 84.1,
+          "keyword_score": 100.0,
+          "semantic_score": 87.8,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "suite": "Week 2 - Generation Tools & Grounding Quality",
+      "total_cases": 3,
+      "passed_cases": 3,
+      "accuracy_pct": 100.0,
+      "cases": [
+        {
+          "tool": "Cover Letter Generator",
+          "test": "Groundedness & Tone",
+          "passed": true
+        },
+        {
+          "tool": "Interview Generator",
+          "test": "Question Category Diversity",
+          "passed": true
+        },
+        {
+          "tool": "Learning Roadmap Generator",
+          "test": "Coverage & Duration Calculation",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "suite": "Week 3 - Agent Orchestration & MCP Protocol",
+      "total_cases": 3,
+      "passed_cases": 3,
+      "accuracy_pct": 100.0,
+      "cases": [
+        {
+          "component": "LangGraph Intent Router",
+          "test": "Full Suite Intent Classification",
+          "passed": true
+        },
+        {
+          "component": "ReAct Reasoning Loop",
+          "test": "Thought-Action-Observation Integrity",
+          "passed": true
+        },
+        {
+          "component": "MCP Protocol Server",
+          "test": "Tool Discovery & Schema Exposure",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

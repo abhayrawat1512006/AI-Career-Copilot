@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Career Copilot - Resume Matching & Agentic Career Guidance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="dark-theme">
+  <!-- Background Blue Grid Mesh & ambient glow -->
+  <div class="bg-blue-grid"></div>
+  <div class="bg-blue-glow"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="app-header">
+    <div class="logo-container">
+      <div class="logo-icon">🚀</div>
+      <div class="logo-text">
+        <span class="brand-title">Career Copilot <span class="badge-ai">AI AGENT</span></span>
+        <span class="brand-subtitle">Resume Matching • RAG • ATS Scorer • MCP • Voice Interview</span>
+      </div>
+    </div>
+    <div class="header-status">
+      <span class="status-indicator online"></span>
+      <span class="status-label">FastAPI Agent API Online</span>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-layout">
+    <!-- Navigation Tabs -->
+    <nav class="tab-nav">
+      <button class="tab-btn active" onclick="switchTab('analyzer-tab')">
+        <span class="tab-icon">📊</span> ATS Matching & Copilot Suite
+      </button>
+      <button class="tab-btn" onclick="switchTab('chat-tab')">
+        <span class="tab-icon">💬</span> Resume RAG Chat
+      </button>
+      <button class="tab-btn" onclick="switchTab('voice-tab')">
+        <span class="tab-icon">🎙️</span> Voice Mock Interview
+      </button>
+      <button class="tab-btn" onclick="switchTab('mcp-tab')">
+        <span class="tab-icon">⚡</span> Agent Tracing & MCP Server
+      </button>
+    </nav>
+
+    <!-- Tab 1: ATS Matching & Copilot Suite -->
+    <section id="analyzer-tab" class="tab-content active">
+      <div class="split-grid">
+        <!-- Input Panel -->
+        <div class="glass-card input-card">
+          <h2 class="card-title"><span class="title-icon">📄</span> Input Candidate Data</h2>
+          
+          <div class="form-group">
+            <label for="job-title">Target Position Title</label>
+            <input type="text" id="job-title" placeholder="e.g. Senior Full Stack Engineer" value="Senior Full Stack Engineer">
+          </div>
+
+          <div class="form-group">
+            <label for="resume-text">Resume Text / Content</label>
+            <textarea id="resume-text" rows="8" placeholder="Paste resume text or skills list...">Alex Mercer
+Software Engineer | alex@example.com | (555) 019-2834
+Summary: Full stack developer with 4+ years of experience building scalable web applications.
+Skills: Python, JavaScript, TypeScript, React, Node.js, FastAPI, Docker, PostgreSQL, SQL, Git, REST APIs.
+Experience:
+Senior Developer at TechScale Corp (2022 - Present)
+- Engineered RESTful microservices handling 500k daily requests.
+- Integrated PostgreSQL and optimized query latency by 40%.
+Projects:
+- E-Commerce Platform built with React, FastAPI, and Docker.</textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="jd-text">Target Job Description</label>
+            <textarea id="jd-text" rows="8" placeholder="Paste target job description text...">Senior Full Stack Engineer
+Target Company: CloudScale Systems
+Required Skills: Python, React, FastAPI, Docker, Kubernetes, PostgreSQL, AWS, System Design, RAG.
+Responsibilities:
+- Architect end-to-end web applications and high throughput microservices.
+- Deploy applications to cloud infrastructure via Docker and Kubernetes.
+- Implement RAG vector store retrieval pipelines for generative AI capabilities.</textarea>
+          </div>
+
+          <button id="analyze-btn" class="btn-primary" onclick="runFullAnalysis()">
+            <span class="btn-text">⚡ Execute Agentic Analysis</span>
+            <span class="spinner" id="analyze-spinner" style="display:none;"></span>
+          </button>
+        </div>
+
+        <!-- Output Panel -->
+        <div class="glass-card output-card">
+          <h2 class="card-title"><span class="title-icon">🎯</span> ATS Compatibility & Career Insights</h2>
+          
+          <div id="results-placeholder" class="placeholder-box">
+            <div class="placeholder-icon">🤖</div>
+            <p>Paste resume and target JD on the left, then click <strong>Execute Agentic Analysis</strong> to view ATS scores, cover letters, and learning roadmaps.</p>
+          </div>
+
+          <div id="results-container" style="display: none;">
+            <!-- ATS Score Badge & Gauge -->
+            <div class="score-banner">
+              <div class="score-circle-wrapper">
+                <div class="score-circle" id="overall-score-circle">
+                  <span class="score-value" id="ats-score-num">82.5</span>
+                  <span class="score-label">MATCH SCORE</span>
+                </div>
+              </div>
+              <div class="score-details">
+                <h3 class="verdict-title" id="ats-verdict">Strong Candidate Alignment</h3>
+                <p class="verdict-desc" id="ats-summary">Candidate demonstrates 82.5% composite alignment with required skill keywords and semantic requirements.</p>
+                <div class="fast-model-tag" id="fast-score-tag">⚡ LoRA Scorer Baseline: 85.0%</div>
+              </div>
+            </div>
+
+            <!-- Score Component Bars -->
+            <div class="metrics-grid">
+              <div class="metric-item">
+                <div class="metric-header"><span>Exact Keyword Match</span><span id="keyword-val">80%</span></div>
+                <div class="progress-bar"><div class="progress-fill" id="keyword-fill" style="width: 80%"></div></div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-header"><span>Semantic Vector Similarity</span><span id="semantic-val">85%</span></div>
+                <div class="progress-bar"><div class="progress-fill accent-purple" id="semantic-fill" style="width: 85%"></div></div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-header"><span>Structure & Formatting</span><span id="llm-val">80%</span></div>
+                <div class="progress-bar"><div class="progress-fill accent-cyan" id="llm-fill" style="width: 80%"></div></div>
+              </div>
+            </div>
+
+            <!-- Skills Comparison Tags -->
+            <div class="skills-box">
+              <h4>✅ Matched Skills</h4>
+              <div class="tag-cloud" id="matched-tags"></div>
+              <h4 style="margin-top: 12px;">⚠️ Identified Skill Gaps</h4>
+              <div class="tag-cloud missing" id="missing-tags"></div>
+            </div>
+
+            <!-- Accordion Tools -->
+            <div class="output-accordion">
+              <details open class="accordion-item">
+                <summary>📝 Generated Cover Letter</summary>
+                <div class="accordion-body">
+                  <pre id="cover-letter-text" class="code-preview"></pre>
+                </div>
+              </details>
+
+              <details class="accordion-item">
+                <summary>🗺️ Skill Gap Learning Roadmap</summary>
+                <div class="accordion-body" id="roadmap-container"></div>
+              </details>
+
+              <details class="accordion-item">
+                <summary>💡 Targeted Interview Preparation Questions</summary>
+                <div class="accordion-body" id="questions-container"></div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Resume RAG Chat -->
+    <section id="chat-tab" class="tab-content" style="display:none;">
+      <div class="glass-card chat-card">
+        <h2 class="card-title"><span class="title-icon">💬</span> Grounded Resume & Career Assistant</h2>
+        <p class="section-desc">Ask questions about your resume, bullet point optimizations, or interview positioning grounded in RAG context.</p>
+
+        <div class="chat-messages" id="chat-box">
+          <div class="message system-msg">
+            <div class="avatar">🤖</div>
+            <div class="msg-content">Hello! I am your AI Career Copilot. Ask me how to improve your resume projects, address skill gaps, or frame your achievements for recruiters.</div>
+          </div>
+        </div>
+
+        <div class="chat-input-bar">
+          <input type="text" id="chat-input" placeholder="e.g. How can I optimize my projects section for Senior Full Stack roles?" onkeypress="handleChatKeyPress(event)">
+          <button class="btn-primary btn-icon" onclick="sendChatMessage()">Send 🚀</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Voice Mock Interview -->
+    <section id="voice-tab" class="tab-content" style="display:none;">
+      <div class="glass-card voice-card">
+        <h2 class="card-title"><span class="title-icon">🎙️</span> Voice-Based Interactive Mock Interviewer</h2>
+        <p class="section-desc">Practice technical and behavioral interview questions aloud using Whisper Speech-To-Text audio evaluation.</p>
+
+        <div class="voice-hero">
+          <div class="audio-wave-visualizer" id="wave-vis">
+            <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
+          </div>
+
+          <div class="question-display-box">
+            <span class="badge-category" id="voice-q-cat">TECHNICAL QUESTION</span>
+            <h3 id="voice-q-text">Click 'Start Voice Session' to begin audio mock interview.</h3>
+          </div>
+
+          <div class="voice-controls">
+            <button class="btn-primary" onclick="startVoiceInterview()">▶️ Start Voice Session</button>
+            <button class="btn-secondary" onclick="simulateSpokenAnswer()">🎤 Speak / Submit Answer</button>
+          </div>
+        </div>
+
+        <div class="rubric-box" id="rubric-box" style="display:none;">
+          <h4>🎯 Rubric Evaluation Feedback</h4>
+          <div id="voice-feedback-content"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Agent Tracing & MCP Inspector -->
+    <section id="mcp-tab" class="tab-content" style="display:none;">
+      <div class="split-grid">
+        <div class="glass-card">
+          <h2 class="card-title"><span class="title-icon">🧠</span> Agent Execution Trajectory Log</h2>
+          <div id="agent-trajectory-log" class="log-stream">
+            <div class="log-entry thought">[THOUGHT] Routing incoming request through LangGraph Intent Router Node.</div>
+            <div class="log-entry action">[ACTION] Executing tool: calculate_ats_score (Internal MCP)</div>
+            <div class="log-entry observation">[OBSERVATION] ATS Match computed: 82.5% overall compatibility.</div>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <h2 class="card-title"><span class="title-icon">⚡</span> Model Context Protocol (MCP) Server</h2>
+          <p class="section-desc">Discoverable internal and external MCP tools registered on the server:</p>
+          <div id="mcp-tools-list" class="mcp-tools-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
